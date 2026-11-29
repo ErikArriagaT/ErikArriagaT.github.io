@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 01 - Análisis de Ciberataque - Seguridad Informática</title>
+    <!-- Favicon de la página -->
+    <link rel="icon" type="image/jpeg" href="favicon.jpg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- FONDO ANIMADO DE CRISTALES HEXTECH -->
+    <ul class="bubbles">
+        <li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li>
+    </ul>
+
+    <main>
+        <!-- Botón para regresar al Parcial 1 -->
+        <div style="margin-bottom: 20px;">
+            <a href="parcial1.html" class="back-link">← Volver al Parcial 1</a>
+        </div>
+
+        <div class="parcial-header">
+            <h1 class="hex-title">Actividad 01</h1>
+            <p class="hex-subtitle">"Análisis en grupo de un ciberataque real y su impacto empresarial: Caso Banco de Chile (2018)"</p>
+        </div>
+
+        <!-- BOTÓN DE DESCARGA PDF -->
+        <div style="text-align: center; margin-bottom: 40px;">
+            <a href="Equipo2-act01.pdf" download class="btn-hextech">
+                <span class="gold-accent">↓</span> Descargar Reporte Completo (PDF)
+            </a>
+        </div>
+
+        <!-- RECUADROS DE LA PRÁCTICA -->
+        <section>
+            <h2>Contexto y Objetivo</h2>
+            <p>El 24 de mayo de 2018, el <strong>Banco de Chile</strong> sufrió uno de los ciberataques más relevantes en la historia financiera de América Latina. Mientras un malware destructivo (<em>wiper</em>) paralizaba miles de equipos de su red interna como cortina de humo, los atacantes ejecutaron transferencias fraudulentas mediante el sistema internacional <strong>SWIFT</strong> por aproximadamente <strong>US$10 millones</strong> hacia cuentas en Hong Kong.</p>
+            <p><strong>Objetivo Principal:</strong> Analizar de forma integral la cronología, caracterización técnica, impacto bajo el modelo CIA, cuantificación económica y lecciones aprendidas del incidente atribuido al grupo <strong>APT38 (Lazarus)</strong>, proponiendo controles aplicables al sector financiero mexicano y latinoamericano.</p>
+        </section>
+
+        <section>
+            <h2>Caracterización Técnica del Ataque</h2>
+            <p>El incidente no fue un hecho aislado, sino una operación sofisticada de múltiples etapas con un tiempo promedio de permanencia en red de 155 días para reconocimiento previo:</p>
+            <ul>
+                <li><strong>Actor de Amenaza:</strong> APT38 (Lazarus Group), grupo con motivaciones financieras vinculado a Corea del Norte.</li>
+                <li><strong>Vectores de Entrada:</strong> Sitios web comprometidos (<em>watering holes</em>), explotación de servidores Linux vulnerables y campañas de <em>spear-phishing</em>.</li>
+                <li><strong>Vulnerabilidades Explotadas:</strong> Fallos en Apache Struts2, vulnerabilidades aprovechadas por el malware SMOOTHRIDE (<code>CVE-2016-4119</code>, <code>CVE-2016-1019</code>, <code>CVE-2015-8651</code>) y uso de credenciales comprometidas.</li>
+                <li><strong>Cadena de Ataque (MITRE ATT&CK):</strong> Recopilación de información, compromiso inicial, reconocimiento interno, pivoteo a servidores SWIFT, transferencia de fondos y destrucción de evidencia mediante <em>wipers</em> (alteración del MBR).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Evaluación de Impacto (Modelo CIA y Costo Económico)</h2>
+            <p>El ataque comprometió los tres pilares de la seguridad de la información y generó una pérdida financiera masiva cuantificada bajo el marco de Adrian Mizzi (tipo de cambio Banxico del 24/05/2018: $19.5664 MXN/USD):</p>
+            <ul>
+                <li><strong>Confidencialidad:</strong> Exfiltración de credenciales privilegiadas del entorno transaccional SWIFT y mapeo de la topología interna de red.</li>
+                <li><strong>Integridad:</strong> Corrupción deliberada del <em>Master Boot Record</em> (MBR) de miles de estaciones de trabajo e inyección de órdenes de pago fraudulentas.</li>
+                <li><strong>Disponibilidad:</strong> Desconexión e inoperatividad de aproximadamente 9,000 computadoras y 500 servidores, paralizando 385 sucursales físicas durante 3 días.</li>
+            </ul>
+
+            <h3 style="color: var(--cyan-glow); margin-top: 20px; font-size: 1.1rem;">Resumen de Impacto Financiero Estimado</h3>
+            <ul style="list-style-type: none; padding-left: 0;">
+                <li><span class="gold-accent">✦</span> <strong>Pérdidas Operativas (Robo SWIFT + Inactividad):</strong> $225,013,600 MXN</li>
+                <li><span class="gold-accent">✦</span> <strong>Costos Técnicos (DFIR y reconstrucción):</strong> $68,482,400 MXN</li>
+                <li><span class="gold-accent">✦</span> <strong>Daños Reputacionales:</strong> $39,132,800 MXN</li>
+                <li><span class="gold-accent">✦</span> <strong>Costos Legales y Regulatorios:</strong> $23,479,680 MXN</li>
+                <li><span class="gold-accent">✦</span> <strong>Costo Total Estimado:</strong> <code>$356,108,480 MXN</code> (equivalente al 72.8% – 121.3% del presupuesto anual de ciberseguridad de un banco Nivel 1 en LATAM).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Lecciones Aprendidas y Recomendaciones</h2>
+            <p>El análisis evidenció fallas críticas como la segmentación insuficiente entre la red corporativa y SWIFT, y una respuesta enfocada únicamente en el malware visible. Para mitigar riesgos similares en México y Latinoamérica se propusieron:</p>
+            <ol>
+                <li><strong>Arquitectura Zero Trust y Segmentación:</strong> Aislar estrictamente plataformas críticas (SPEI y SWIFT) de la red corporativa aplicando MFA obligatorio.</li>
+                <li><strong>Visibilidad y Monitoreo 24/7:</strong> Migrar de antivirus tradicionales a soluciones EDR/XDR integradas con un SIEM y un SOC capaz de correlacionar eventos simultáneos.</li>
+                <li><strong>Playbooks contra Ataques de Distracción:</strong> Mantener la vigilancia sobre transacciones financieras críticas incluso durante contingencias masivas de TI.</li>
+                <li><strong>Gobernanza y Cooperación Sectorial:</strong> Alinear controles con disposiciones de Banxico, CNBV, ISO/IEC 27001 y NIST CSF, compartiendo inteligencia de amenazas con CSIRTs regionales.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Conclusiones</h2>
+            <p>El caso del Banco de Chile demuestra que un incidente aparentemente orientado al sabotaje puede ser solo una maniobra de distracción para ejecutar un fraude financiero de alto impacto. En un solo evento de 24 horas, una institución puede perder el equivalente a todo su presupuesto anual de defensa digital.</p>
+            <p>Para la continuidad del negocio en infraestructuras financieras, la ciberseguridad debe abordarse mediante defensa en profundidad, resiliencia operativa probada y protocolos de respuesta preparados para amenazas híbridas y simultáneas.</p>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <footer>
+        <p>&copy; 2026 Erik Del Angel Arriaga Torres. Fundamentos de Ciberseguridad.</p>
+        <p>UPSLP</p>
+    </footer>
+
+</body>
+</html>
