@@ -8,31 +8,121 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* --- ESTILOS EXCLUSIVOS DEL ÍNDICE HEXTECH --- */
+        /* --- CONTENEDOR PRINCIPAL --- */
         .index-wrapper {
-            max-width: 1050px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 20px;
         }
 
+        /* --- BARRA DE FILTROS Y BÚSQUEDA HEXTECH --- */
+        .filter-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(180deg, rgba(9, 20, 40, 0.95), rgba(5, 12, 26, 0.98));
+            border: 1px solid rgba(200, 170, 110, 0.35);
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(15, 29, 54, 0.85);
+            color: #c8d2dc;
+            border: 1px solid rgba(200, 170, 110, 0.3);
+            padding: 9px 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            border-color: #0ac8b9;
+            color: #0ac8b9;
+            background: rgba(10, 200, 185, 0.1);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #0ac8b9, #05968a);
+            color: #091428;
+            border-color: #0ac8b9;
+            font-weight: 700;
+            box-shadow: 0 0 15px rgba(10, 200, 185, 0.45);
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 240px;
+            max-width: 340px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #c8aa6e;
+            pointer-events: none;
+            width: 16px;
+            height: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(5, 12, 26, 0.9);
+            border: 1px solid rgba(200, 170, 110, 0.35);
+            border-radius: 5px;
+            padding: 10px 14px 10px 38px;
+            color: #f0e6d2;
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            font-family: inherit;
+        }
+
+        .search-input::placeholder {
+            color: #7e8b99;
+        }
+
+        .search-input:focus {
+            border-color: #0ac8b9;
+            box-shadow: 0 0 12px rgba(10, 200, 185, 0.25);
+        }
+
+        /* --- SECCIONES POR CATEGORÍA --- */
         .index-category {
             background: linear-gradient(180deg, rgba(9, 20, 40, 0.92) 0%, rgba(5, 12, 26, 0.96) 100%);
             border: 1px solid rgba(200, 170, 110, 0.35);
             border-radius: 6px;
-            padding: 30px;
-            margin-bottom: 40px;
+            padding: 28px;
+            margin-bottom: 35px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             position: relative;
         }
 
-        /* Detalle de esquinas doradas Hextech */
         .index-category::before {
             content: "";
             position: absolute;
             top: -1px;
             left: -1px;
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             border-top: 2px solid #c8aa6e;
             border-left: 2px solid #c8aa6e;
         }
@@ -42,8 +132,8 @@
             position: absolute;
             bottom: -1px;
             right: -1px;
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             border-bottom: 2px solid #c8aa6e;
             border-right: 2px solid #c8aa6e;
         }
@@ -54,7 +144,7 @@
             align-items: center;
             border-bottom: 1px solid rgba(200, 170, 110, 0.3);
             padding-bottom: 14px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             flex-wrap: wrap;
             gap: 10px;
         }
@@ -62,15 +152,15 @@
         .category-header h2 {
             color: #c8aa6e;
             margin: 0;
-            font-size: 1.35rem;
-            letter-spacing: 1.5px;
+            font-size: 1.3rem;
+            letter-spacing: 1.4px;
             text-transform: uppercase;
             border: none;
             padding: 0;
         }
 
         .category-count {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: #0ac8b9;
             background: rgba(10, 200, 185, 0.1);
             border: 1px solid rgba(10, 200, 185, 0.35);
@@ -83,9 +173,10 @@
         .index-list {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
         }
 
+        /* --- TARJETA DE CADA ACTIVIDAD --- */
         .index-item {
             display: flex;
             justify-content: space-between;
@@ -94,8 +185,8 @@
             border: 1px solid rgba(200, 170, 110, 0.2);
             border-left: 3px solid #c8aa6e;
             border-radius: 4px;
-            padding: 16px 20px;
-            gap: 20px;
+            padding: 15px 18px;
+            gap: 18px;
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
         }
 
@@ -110,9 +201,9 @@
         .index-left {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 15px;
             flex: 1;
-            min-width: 260px;
+            min-width: 240px;
         }
 
         .index-code {
@@ -120,10 +211,10 @@
             border: 1px solid rgba(200, 170, 110, 0.45);
             color: #f0e6d2;
             font-weight: bold;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             padding: 6px 10px;
             border-radius: 3px;
-            min-width: 68px;
+            min-width: 66px;
             text-align: center;
             letter-spacing: 0.5px;
             flex-shrink: 0;
@@ -131,7 +222,7 @@
 
         .index-title {
             color: #d8d2c5;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             line-height: 1.45;
         }
 
@@ -147,8 +238,8 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 8px 16px;
-            font-size: 0.78rem;
+            padding: 8px 15px;
+            font-size: 0.77rem;
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 0.8px;
@@ -186,7 +277,7 @@
             display: inline-flex;
             align-items: center;
             padding: 8px 14px;
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -199,15 +290,31 @@
             white-space: nowrap;
         }
 
-        /* Adaptación para celulares */
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: #8a99a8;
+            background: rgba(9, 20, 40, 0.85);
+            border: 1px dashed rgba(200, 170, 110, 0.35);
+            border-radius: 6px;
+            margin-bottom: 35px;
+        }
+
         @media (max-width: 768px) {
+            .filter-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-box {
+                max-width: 100%;
+            }
             .index-item {
                 flex-direction: column;
                 align-items: flex-start;
             }
             .index-actions {
                 width: 100%;
-                justify-content: flex-start;
                 padding-top: 8px;
                 border-top: 1px solid rgba(255, 255, 255, 0.06);
             }
@@ -230,8 +337,30 @@
             <a href="index.html" class="back-link">← Volver al Inicio del Portafolio</a>
         </div>
 
+        <!-- BARRA DE FILTROS Y BÚSQUEDA -->
+        <div class="filter-toolbar">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todas (18)</button>
+                <button class="filter-btn" data-filter="parcial1">Parcial 1</button>
+                <button class="filter-btn" data-filter="parcial2">Parcial 2</button>
+                <button class="filter-btn" data-filter="parcial3">Parcial 3</button>
+                <button class="filter-btn" data-filter="proyectos">Proyectos</button>
+            </div>
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="Buscar actividad o proyecto...">
+            </div>
+        </div>
+
+        <div id="noResults" class="no-results">
+            No se encontraron actividades o proyectos que coincidan con tu búsqueda.
+        </div>
+
         <!-- ==================== PARCIAL 1 ==================== -->
-        <section class="index-category">
+        <section class="index-category" data-category="parcial1">
             <div class="category-header">
                 <h2>Parcial 1 – Fundamentos de Ciberseguridad</h2>
                 <span class="category-count">3 Actividades</span>
@@ -244,8 +373,8 @@
                         <div class="index-title">Análisis en grupo de un ciberataque real y su impacto empresarial.</div>
                     </div>
                     <div class="index-actions">
-                        <a href="actividad01.html" class="btn-idx btn-view">Ver Página</a>
-                        <a href="Actividad01.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
+                        <span class="badge-nopdf">Próximamente</span>
+                        <span class="badge-nopdf">No existe PDF</span>
                     </div>
                 </div>
 
@@ -274,11 +403,11 @@
             </div>
         </section>
 
-        <!-- ==================== ROAD TO HALL OF FAME ==================== -->
-        <section class="index-category">
+        <!-- ==================== PARCIAL 2 (INCLUYE HALL OF FAME) ==================== -->
+        <section class="index-category" data-category="parcial2">
             <div class="category-header">
-                <h2>Road to Hall of Fame – Laboratorios Path Traversal</h2>
-                <span class="category-count">6 Laboratorios</span>
+                <h2>Parcial 2 – Road to Hall of Fame y Pentesting</h2>
+                <span class="category-count">7 Actividades</span>
             </div>
             <div class="index-list">
 
@@ -289,7 +418,7 @@
                     </div>
                     <div class="index-actions">
                         <a href="actividad07.html" class="btn-idx btn-view">Ver Página</a>
-                        <span class="badge-nopdf">No existe PDF</span>
+                        <a href="Actividad07.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
                     </div>
                 </div>
 
@@ -300,7 +429,7 @@
                     </div>
                     <div class="index-actions">
                         <a href="actividad08.html" class="btn-idx btn-view">Ver Página</a>
-                        <span class="badge-nopdf">No existe PDF</span>
+                        <a href="Actividad08.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
                     </div>
                 </div>
 
@@ -311,7 +440,7 @@
                     </div>
                     <div class="index-actions">
                         <a href="actividad09.html" class="btn-idx btn-view">Ver Página</a>
-                        <span class="badge-nopdf">No existe PDF</span>
+                        <a href="Actividad09.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
                     </div>
                 </div>
 
@@ -322,7 +451,7 @@
                     </div>
                     <div class="index-actions">
                         <a href="actividad10.html" class="btn-idx btn-view">Ver Página</a>
-                        <span class="badge-nopdf">No existe PDF</span>
+                        <a href="Actividad10.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
                     </div>
                 </div>
 
@@ -333,7 +462,7 @@
                     </div>
                     <div class="index-actions">
                         <a href="actividad11.html" class="btn-idx btn-view">Ver Página</a>
-                        <span class="badge-nopdf">No existe PDF</span>
+                        <a href="Actividad11.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
                     </div>
                 </div>
 
@@ -344,20 +473,9 @@
                     </div>
                     <div class="index-actions">
                         <a href="actividad12.html" class="btn-idx btn-view">Ver Página</a>
-                        <span class="badge-nopdf">No existe PDF</span>
+                        <a href="Actividad12.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
                     </div>
                 </div>
-
-            </div>
-        </section>
-
-        <!-- ==================== PARCIAL 2 ==================== -->
-        <section class="index-category">
-            <div class="category-header">
-                <h2>Parcial 2 – Pentesting y Análisis Forense Digital</h2>
-                <span class="category-count">6 Actividades</span>
-            </div>
-            <div class="index-list">
 
                 <div class="index-item">
                     <div class="index-left">
@@ -369,6 +487,17 @@
                         <a href="Actividad13_Reporte.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
                     </div>
                 </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== PARCIAL 3 ==================== -->
+        <section class="index-category" data-category="parcial3">
+            <div class="category-header">
+                <h2>Parcial 3 – Análisis Forense Digital</h2>
+                <span class="category-count">5 Actividades</span>
+            </div>
+            <div class="index-list">
 
                 <div class="index-item">
                     <div class="index-left">
@@ -383,3 +512,156 @@
 
                 <div class="index-item">
                     <div class="index-left">
+                        <span class="index-code">ACT.16</span>
+                        <div class="index-title">La verdad en los bits: adquisición forense con FTK Imager.</div>
+                    </div>
+                    <div class="index-actions">
+                        <a href="actividad16.html" class="btn-idx btn-view">Ver Página</a>
+                        <a href="ArriagaTorresErikDelAngel_Act16.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
+                    </div>
+                </div>
+
+                <div class="index-item">
+                    <div class="index-left">
+                        <span class="index-code">ACT.17</span>
+                        <div class="index-title">La memoria del crimen: extracción de evidencia de un volcado RAM.</div>
+                    </div>
+                    <div class="index-actions">
+                        <a href="actividad17.html" class="btn-idx btn-view">Ver Página</a>
+                        <a href="Actividad17.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
+                    </div>
+                </div>
+
+                <div class="index-item">
+                    <div class="index-left">
+                        <span class="index-code">ACT.18</span>
+                        <div class="index-title">La investigación forense: la huella digital de un cibercriminal.</div>
+                    </div>
+                    <div class="index-actions">
+                        <a href="actividad18.html" class="btn-idx btn-view">Ver Página</a>
+                        <a href="Actividad18.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
+                    </div>
+                </div>
+
+                <div class="index-item">
+                    <div class="index-left">
+                        <span class="index-code">ACT.19</span>
+                        <div class="index-title">Los primeros minutos cuentan: adquisición forense en escenas del crimen digital.</div>
+                    </div>
+                    <div class="index-actions">
+                        <a href="actividad19.html" class="btn-idx btn-view">Ver Página</a>
+                        <a href="Actividad19.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== PROYECTOS ==================== -->
+        <section class="index-category" data-category="proyectos">
+            <div class="category-header">
+                <h2>Proyectos Integradores</h2>
+                <span class="category-count">3 Proyectos</span>
+            </div>
+            <div class="index-list">
+
+                <div class="index-item">
+                    <div class="index-left">
+                        <span class="index-code">PR01</span>
+                        <div class="index-title">De la teoría a la práctica: walkthrough en acción (guía y video).</div>
+                    </div>
+                    <div class="index-actions">
+                        <a href="proyecto_snakeoil.html" class="btn-idx btn-view">Ver Página</a>
+                        <a href="Proyecto1.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
+                    </div>
+                </div>
+
+                <div class="index-item">
+                    <div class="index-left">
+                        <span class="index-code">PR02</span>
+                        <div class="index-title">Blindando la información: gobernanza y cumplimiento.</div>
+                    </div>
+                    <div class="index-actions">
+                        <a href="proyecto2.html" class="btn-idx btn-view">Ver Página</a>
+                        <a href="01.matricula.zip" download class="btn-idx btn-download">↓ Entregable ZIP</a>
+                    </div>
+                </div>
+
+                <div class="index-item">
+                    <div class="index-left">
+                        <span class="index-code">PR03</span>
+                        <div class="index-title">Operación narcos.</div>
+                    </div>
+                    <div class="index-actions">
+                        <a href="proyecto3.html" class="btn-idx btn-view">Ver Página</a>
+                        <a href="PR03_ExpedienteKowhai.pdf" download class="btn-idx btn-download">↓ Reporte PDF</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <footer>
+        <p>&copy; 2026 Erik Del Angel Arriaga Torres. Fundamentos de Ciberseguridad.</p>
+        <p>UPSLP</p>
+    </footer>
+
+    <!-- SCRIPT DE FILTRADO Y BÚSQUEDA EN VIVO -->
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const categories = document.querySelectorAll('.index-category');
+        const noResults = document.getElementById('noResults');
+
+        let currentFilter = 'all';
+
+        function updateDisplay() {
+            const query = searchInput.value.toLowerCase().trim();
+            let totalVisible = 0;
+
+            categories.forEach(section => {
+                const catName = section.getAttribute('data-category');
+                const matchesCategory = (currentFilter === 'all' || currentFilter === catName);
+
+                if (!matchesCategory) {
+                    section.style.display = 'none';
+                    return;
+                }
+
+                const items = section.querySelectorAll('.index-item');
+                let visibleInSection = 0;
+
+                items.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    if (text.includes(query)) {
+                        item.style.display = 'flex';
+                        visibleInSection++;
+                        totalVisible++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                section.style.display = visibleInSection > 0 ? 'block' : 'none';
+            });
+
+            noResults.style.display = totalVisible === 0 ? 'block' : 'none';
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-filter');
+                updateDisplay();
+            });
+        });
+
+        searchInput.addEventListener('input', updateDisplay);
+    </script>
+
+</body>
+</html>
