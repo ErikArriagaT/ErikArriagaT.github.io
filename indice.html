@@ -15,173 +15,219 @@
             padding: 20px;
         }
 
-        /* --- PANEL DE TELEMETRÍA / MÉTRICAS HEXTECH --- */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 16px;
-            margin-bottom: 28px;
-        }
-
-        .stat-card {
-            background: linear-gradient(180deg, rgba(12, 26, 52, 0.9), rgba(6, 14, 30, 0.95));
+        /* --- BARRA DE DISTRIBUCIÓN HEXTECH (REEMPLAZA LAS 4 TARJETAS) --- */
+        .mastery-bar-container {
+            background: rgba(9, 20, 40, 0.88);
             border: 1px solid rgba(200, 170, 110, 0.3);
-            border-top: 2px solid #c8aa6e;
-            border-radius: 6px;
-            padding: 18px 20px;
-            text-align: center;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-            transition: transform 0.25s ease, border-color 0.25s ease;
+            padding: 18px 22px;
+            margin-bottom: 26px;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
 
-        .stat-card:hover {
-            transform: translateY(-3px);
-            border-top-color: #0ac8b9;
-        }
-
-        .stat-value {
-            font-size: 1.9rem;
-            font-weight: 800;
-            color: #f0e6d2;
-            letter-spacing: 1px;
-            line-height: 1.1;
-            margin-bottom: 6px;
-            text-shadow: 0 0 12px rgba(200, 170, 110, 0.35);
-        }
-
-        .stat-value.cyan {
-            color: #0ac8b9;
-            text-shadow: 0 0 12px rgba(10, 200, 185, 0.4);
-        }
-
-        .stat-label {
-            font-size: 0.74rem;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: #9aa7b5;
-        }
-
-        /* --- BARRA DE FILTROS Y BÚSQUEDA HEXTECH --- */
-        .filter-toolbar {
+        .mastery-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
-            background: linear-gradient(180deg, rgba(9, 20, 40, 0.95), rgba(5, 12, 26, 0.98));
-            border: 1px solid rgba(200, 170, 110, 0.35);
-            border-radius: 6px;
-            padding: 14px 18px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             flex-wrap: wrap;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+            gap: 8px;
         }
 
-        .filter-buttons {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            background: rgba(15, 29, 54, 0.85);
-            color: #c8d2dc;
-            border: 1px solid rgba(200, 170, 110, 0.3);
-            padding: 9px 16px;
-            font-size: 0.83rem;
-            font-weight: 600;
-            letter-spacing: 0.6px;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            font-family: inherit;
-        }
-
-        .filter-btn:hover {
-            border-color: #0ac8b9;
-            color: #0ac8b9;
-            background: rgba(10, 200, 185, 0.1);
-        }
-
-        .filter-btn.active {
-            background: linear-gradient(135deg, #0ac8b9, #05968a);
-            color: #091428;
-            border-color: #0ac8b9;
+        .mastery-title {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: #c8aa6e;
             font-weight: 700;
-            box-shadow: 0 0 15px rgba(10, 200, 185, 0.45);
         }
 
-        .search-box {
+        .mastery-total {
+            font-size: 0.78rem;
+            color: #0ac8b9;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .segmented-track {
+            display: flex;
+            height: 8px;
+            width: 100%;
+            background: rgba(5, 12, 26, 0.9);
+            border: 1px solid rgba(200, 170, 110, 0.25);
+            overflow: hidden;
+            gap: 3px;
+            margin-bottom: 12px;
+        }
+
+        .seg-p1 { width: 16.6%; background: linear-gradient(90deg, #c8aa6e, #f0e6d2); }
+        .seg-p2 { width: 38.9%; background: linear-gradient(90deg, #0ac8b9, #38efdf); }
+        .seg-p3 { width: 27.8%; background: linear-gradient(90deg, #4b8bbe, #7db9e8); }
+        .seg-pr { width: 16.7%; background: linear-gradient(90deg, #d48938, #f2b866); }
+
+        .mastery-legend {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.76rem;
+            color: #a8b5c2;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            transform: rotate(45deg);
+            display: inline-block;
+        }
+
+        /* --- CONSOLA DE BÚSQUEDA HEXTECH (DIFERENTE AL DISEÑO DE PÍLDORAS) --- */
+        .hex-console {
+            margin-bottom: 28px;
+        }
+
+        .search-command-wrap {
             position: relative;
-            flex: 1;
-            min-width: 240px;
-            max-width: 350px;
+            margin-bottom: 18px;
         }
 
-        .search-icon {
+        .search-prompt {
             position: absolute;
-            left: 13px;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
             color: #c8aa6e;
+            font-size: 0.9rem;
             pointer-events: none;
-            width: 16px;
-            height: 16px;
+            user-select: none;
         }
 
-        .search-input {
+        .search-command {
             width: 100%;
             box-sizing: border-box;
-            background: rgba(5, 12, 26, 0.9);
-            border: 1px solid rgba(200, 170, 110, 0.35);
-            border-radius: 5px;
-            padding: 10px 34px 10px 38px;
+            background: linear-gradient(90deg, rgba(8, 18, 36, 0.95), rgba(14, 28, 54, 0.9));
+            border: 1px solid rgba(200, 170, 110, 0.4);
+            border-left: 3px solid #0ac8b9;
+            padding: 13px 42px 13px 42px;
             color: #f0e6d2;
-            font-size: 0.88rem;
+            font-size: 0.92rem;
+            letter-spacing: 0.3px;
             outline: none;
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
             font-family: inherit;
         }
 
-        .search-input::placeholder {
-            color: #7e8b99;
+        .search-command::placeholder {
+            color: #7b8a99;
         }
 
-        .search-input:focus {
+        .search-command:focus {
             border-color: #0ac8b9;
-            box-shadow: 0 0 12px rgba(10, 200, 185, 0.25);
+            box-shadow: 0 0 18px rgba(10, 200, 185, 0.2);
         }
 
         .clear-search {
             position: absolute;
-            right: 10px;
+            right: 12px;
             top: 50%;
             transform: translateY(-50%);
             background: none;
             border: none;
             color: #8a99a8;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             cursor: pointer;
             display: none;
-            padding: 2px 6px;
-            line-height: 1;
+            padding: 4px 8px;
         }
 
         .clear-search:hover {
             color: #0ac8b9;
         }
 
-        .results-meta {
+        /* --- PESTAÑAS DE NAVEGACIÓN CON SUBRAYADO (ESTILO CLIENTE LOL) --- */
+        .hex-tabs-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 24px;
-            padding: 0 4px;
-            font-size: 0.82rem;
+            border-bottom: 1px solid rgba(200, 170, 110, 0.25);
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hex-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .hex-tab {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: #9aa7b5;
+            padding: 11px 16px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+            margin-bottom: -1px;
+        }
+
+        .hex-tab:hover {
+            color: #f0e6d2;
+            background: rgba(200, 170, 110, 0.06);
+        }
+
+        .hex-tab.active {
+            color: #c8aa6e;
+            border-bottom: 2px solid #c8aa6e;
+            background: linear-gradient(180deg, transparent, rgba(200, 170, 110, 0.12));
+            text-shadow: 0 0 10px rgba(200, 170, 110, 0.4);
+        }
+
+        .tab-tools {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 8px;
+        }
+
+        .results-counter {
+            font-size: 0.78rem;
             color: #8a99a8;
             letter-spacing: 0.5px;
         }
 
-        .results-meta strong {
+        .results-counter strong {
+            color: #0ac8b9;
+        }
+
+        .view-toggle-btn {
+            background: rgba(15, 29, 54, 0.8);
+            border: 1px solid rgba(200, 170, 110, 0.35);
+            color: #c8aa6e;
+            padding: 6px 12px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+
+        .view-toggle-btn:hover {
+            border-color: #0ac8b9;
             color: #0ac8b9;
         }
 
@@ -189,9 +235,9 @@
         .index-category {
             background: linear-gradient(180deg, rgba(9, 20, 40, 0.92) 0%, rgba(5, 12, 26, 0.96) 100%);
             border: 1px solid rgba(200, 170, 110, 0.35);
-            border-radius: 6px;
-            padding: 28px;
-            margin-bottom: 35px;
+            border-radius: 4px;
+            padding: 26px;
+            margin-bottom: 32px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             position: relative;
         }
@@ -222,9 +268,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(200, 170, 110, 0.3);
-            padding-bottom: 14px;
-            margin-bottom: 22px;
+            border-bottom: 1px solid rgba(200, 170, 110, 0.28);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
             flex-wrap: wrap;
             gap: 10px;
         }
@@ -232,7 +278,7 @@
         .category-header h2 {
             color: #c8aa6e;
             margin: 0;
-            font-size: 1.28rem;
+            font-size: 1.22rem;
             letter-spacing: 1.4px;
             text-transform: uppercase;
             border: none;
@@ -240,12 +286,11 @@
         }
 
         .category-count {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: #0ac8b9;
             background: rgba(10, 200, 185, 0.1);
             border: 1px solid rgba(10, 200, 185, 0.35);
             padding: 4px 12px;
-            border-radius: 20px;
             letter-spacing: 1px;
             text-transform: uppercase;
         }
@@ -264,7 +309,6 @@
             background: rgba(15, 29, 54, 0.65);
             border: 1px solid rgba(200, 170, 110, 0.2);
             border-left: 3px solid #c8aa6e;
-            border-radius: 4px;
             padding: 15px 18px;
             gap: 18px;
             transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
@@ -276,6 +320,19 @@
             border-left-color: #0ac8b9;
             background: rgba(10, 200, 185, 0.08);
             box-shadow: 0 4px 18px rgba(10, 200, 185, 0.12);
+        }
+
+        /* MODO COMPACTO */
+        body.compact-mode .index-item {
+            padding: 10px 15px;
+        }
+
+        body.compact-mode .index-tags {
+            display: none;
+        }
+
+        body.compact-mode .index-left {
+            align-items: center;
         }
 
         .index-left {
@@ -293,12 +350,10 @@
             font-weight: bold;
             font-size: 0.78rem;
             padding: 6px 10px;
-            border-radius: 3px;
             min-width: 66px;
             text-align: center;
             letter-spacing: 0.5px;
             flex-shrink: 0;
-            margin-top: 2px;
         }
 
         .index-info {
@@ -327,7 +382,6 @@
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(200, 170, 110, 0.2);
             padding: 2px 8px;
-            border-radius: 3px;
         }
 
         .index-actions {
@@ -349,7 +403,6 @@
             text-transform: uppercase;
             letter-spacing: 0.7px;
             text-decoration: none !important;
-            border-radius: 3px;
             transition: all 0.25s ease;
             white-space: nowrap;
         }
@@ -397,7 +450,6 @@
             color: #9aa7b5;
             background: rgba(9, 20, 40, 0.85);
             border: 1px dashed rgba(200, 170, 110, 0.35);
-            border-radius: 6px;
             margin-bottom: 35px;
         }
 
@@ -411,7 +463,6 @@
             background: rgba(9, 20, 40, 0.95);
             border: 1px solid #c8aa6e;
             color: #c8aa6e;
-            border-radius: 4px;
             font-size: 1.2rem;
             cursor: pointer;
             display: flex;
@@ -437,13 +488,6 @@
         }
 
         @media (max-width: 768px) {
-            .filter-toolbar {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .search-box {
-                max-width: 100%;
-            }
             .index-item {
                 flex-direction: column;
                 align-items: flex-start;
@@ -453,6 +497,10 @@
                 justify-content: flex-start;
                 padding-top: 8px;
                 border-top: 1px solid rgba(255, 255, 255, 0.06);
+            }
+            .hex-tabs-bar {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
     </style>
@@ -473,49 +521,47 @@
             <a href="index.html" class="back-link">← Volver al Inicio del Portafolio</a>
         </div>
 
-        <!-- PANEL DE TELEMETRÍA -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-value">18</div>
-                <div class="stat-label">Evidencias Totales</div>
+        <!-- BARRA DE DISTRIBUCIÓN HEXTECH -->
+        <div class="mastery-bar-container">
+            <div class="mastery-header">
+                <span class="mastery-title">✦ Cobertura del Curso – Seguridad Informática</span>
+                <span class="mastery-total">18 Evidencias Documentadas</span>
             </div>
-            <div class="stat-card">
-                <div class="stat-value">3</div>
-                <div class="stat-label">Parciales Documentados</div>
+            <div class="segmented-track" title="Distribución de evidencias por módulo">
+                <div class="seg-p1"></div>
+                <div class="seg-p2"></div>
+                <div class="seg-p3"></div>
+                <div class="seg-pr"></div>
             </div>
-            <div class="stat-card">
-                <div class="stat-value">3</div>
-                <div class="stat-label">Proyectos Integradores</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value cyan">100%</div>
-                <div class="stat-label">Catálogo Completo</div>
+            <div class="mastery-legend">
+                <span class="legend-item"><span class="legend-dot" style="background:#c8aa6e;"></span> Parcial 1: Fundamentos (3)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#0ac8b9;"></span> Parcial 2: Hall of Fame &amp; Pentesting (7)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#4b8bbe;"></span> Parcial 3: Forense Digital (5)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#d48938;"></span> Proyectos Integradores (3)</span>
             </div>
         </div>
 
-        <!-- BARRA DE FILTROS Y BÚSQUEDA -->
-        <div class="filter-toolbar">
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all">Todas (18)</button>
-                <button class="filter-btn" data-filter="parcial1">Parcial 1</button>
-                <button class="filter-btn" data-filter="parcial2">Parcial 2</button>
-                <button class="filter-btn" data-filter="parcial3">Parcial 3</button>
-                <button class="filter-btn" data-filter="proyectos">Proyectos</button>
-            </div>
-            <div class="search-box">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, código o herramienta...">
+        <!-- CONSOLA DE BÚSQUEDA + PESTAÑAS HEXTECH -->
+        <div class="hex-console">
+            <div class="search-command-wrap">
+                <span class="search-prompt">✦</span>
+                <input type="text" id="searchInput" class="search-command" placeholder="Buscar por clave, tema o herramienta (ej. Autopsy, SWIFT, Volatility, Path Traversal)...">
                 <button type="button" id="clearSearch" class="clear-search" title="Limpiar búsqueda">&times;</button>
             </div>
-        </div>
 
-        <!-- CONTADOR DINÁMICO -->
-        <div class="results-meta">
-            <span>Mostrando <strong id="visibleCount">18</strong> de 18 evidencias</span>
-            <span>Tip: puedes buscar por herramienta (ej. Autopsy, SWIFT, Volatility)</span>
+            <div class="hex-tabs-bar">
+                <div class="hex-tabs">
+                    <button class="hex-tab active" data-filter="all">Todas (18)</button>
+                    <button class="hex-tab" data-filter="parcial1">Parcial 1</button>
+                    <button class="hex-tab" data-filter="parcial2">Parcial 2</button>
+                    <button class="hex-tab" data-filter="parcial3">Parcial 3</button>
+                    <button class="hex-tab" data-filter="proyectos">Proyectos</button>
+                </div>
+                <div class="tab-tools">
+                    <span class="results-counter">Visibles: <strong id="visibleCount">18</strong>/18</span>
+                    <button type="button" id="viewToggle" class="view-toggle-btn">Vista Compacta</button>
+                </div>
+            </div>
         </div>
 
         <div id="noResults" class="no-results">
@@ -539,7 +585,7 @@
                                 <span class="tag-pill">APT38</span>
                                 <span class="tag-pill">SWIFT</span>
                                 <span class="tag-pill">Modelo CIA</span>
-                                <span class="tag-pill">MITRE ATT&CK</span>
+                                <span class="tag-pill">MITRE ATT&amp;CK</span>
                             </div>
                         </div>
                     </div>
@@ -903,14 +949,15 @@
         <p>UPSLP</p>
     </footer>
 
-    <!-- SCRIPT DE FILTRADO, BÚSQUEDA Y SCROLL -->
+    <!-- SCRIPT DE FILTRADO, BÚSQUEDA, VISTA COMPACTA Y SCROLL -->
     <script>
-        const filterButtons = document.querySelectorAll('.filter-btn');
+        const filterTabs = document.querySelectorAll('.hex-tab');
         const searchInput = document.getElementById('searchInput');
         const clearSearch = document.getElementById('clearSearch');
         const categories = document.querySelectorAll('.index-category');
         const noResults = document.getElementById('noResults');
         const visibleCountEl = document.getElementById('visibleCount');
+        const viewToggle = document.getElementById('viewToggle');
         const backToTop = document.getElementById('backToTop');
 
         let currentFilter = 'all';
@@ -950,11 +997,11 @@
             noResults.style.display = totalVisible === 0 ? 'block' : 'none';
         }
 
-        filterButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentFilter = btn.getAttribute('data-filter');
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                filterTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentFilter = tab.getAttribute('data-filter');
                 updateDisplay();
             });
         });
@@ -965,6 +1012,13 @@
             searchInput.value = '';
             updateDisplay();
             searchInput.focus();
+        });
+
+        viewToggle.addEventListener('click', () => {
+            document.body.classList.toggle('compact-mode');
+            viewToggle.textContent = document.body.classList.contains('compact-mode')
+                ? 'Vista Detallada'
+                : 'Vista Compacta';
         });
 
         window.addEventListener('scroll', () => {
