@@ -1024,3 +1024,106 @@ code {
     0%, 100% { transform: scale(1); opacity: 0.8; text-shadow: 0 0 5px var(--cyan-glow); }
     50% { transform: scale(1.3); opacity: 1; text-shadow: 0 0 15px var(--cyan-glow); }
 }
+/* --- ÍNDICE DE PORTAFOLIO --- */
+.index-category {
+    margin-bottom: 45px;
+}
+
+.index-category h2 {
+    color: var(--primary-color);
+    border-bottom: 1px solid rgba(200, 170, 110, 0.3);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.index-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.index-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(9, 20, 40, 0.75);
+    border: 1px solid rgba(200, 170, 110, 0.25);
+    border-left: 4px solid var(--primary-color);
+    padding: 15px 20px;
+    border-radius: 4px;
+    gap: 15px;
+    flex-wrap: wrap;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.index-item:hover {
+    border-color: var(--cyan-glow);
+    background: rgba(10, 200, 185, 0.08);
+}
+
+.index-title {
+    flex: 1;
+    min-width: 260px;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.index-title strong {
+    color: var(--primary-color);
+    margin-right: 6px;
+}
+
+.index-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn-index {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.btn-page {
+    border: 1px solid var(--cyan-glow);
+    color: var(--cyan-glow);
+    background: transparent;
+}
+
+.btn-page:hover {
+    background: var(--cyan-glow);
+    color: var(--bg-color);
+}
+
+.btn-pdf {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    background: transparent;
+}
+
+.btn-pdf:hover {
+    background: var(--primary-color);
+    color: var(--bg-color);
+}
+
+.badge-no-pdf {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    color: #7e8b99;
+    border: 1px dashed #4a5568;
+    border-radius: 3px;
+    cursor: not-allowed;
+    user-select: none;
+    white-space: nowrap;
+}
